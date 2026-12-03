@@ -16,7 +16,7 @@ nav {
 }
 
 h1, h2, h3 {
- font-family: Georgia, Cambria, "Times New Roman", cursive;
+ font-family: Lato, Georgia, Cambria, "Times New Roman", cursive;
 }
 h1 { font-size: 250%; }
 h2 { font-size: 150%; }
@@ -80,7 +80,6 @@ figure div {
    background-image: url(images/gray-gradient.gif);
    background-repeat: repeat-x;
 }
-
 
 
 
