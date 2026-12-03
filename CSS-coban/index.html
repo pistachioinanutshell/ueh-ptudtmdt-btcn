@@ -1,1 +1,360 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thiên An · CSS cơ bản – Lab 04</title>
+  <meta name="description" content="Portfolio bài thực hành CSS cơ bản – Lab 04 của Nguyễn Quỳnh Thiên An">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">
+        <span class="blend-avatar logo-avatar"><img src="images/avatar.png" alt=""></span>
+        <span>An<span class="logo-dot">✿</span>CSS Notebook</span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <ul>
+          <li><a href="#gioi-thieu">Giới thiệu</a></li>
+          <li><a href="#bai-tap">Bài tập</a></li>
+          <li><a href="#kien-thuc">Kiến thức</a></li>
+          <li><a href="#tu-danh-gia">Tự đánh giá</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ========== HERO + THẺ SINH VIÊN ========== -->
+    <section class="hero-wrap">
+      <div class="hero container">
+        <div class="hero-text">
+          <p class="sticker">Lab 04 · Introduction to CSS</p>
+          <h1>Xin chào, mình là <span class="highlight">Thiên An</span></h1>
+          <p class="lead">
+            Đây là cuốn sổ tay nhỏ ghi lại hành trình mình học CSS cơ bản, từ dòng
+            <code>style="color: red"</code> đầu tiên cho đến box model, background sprite
+            và Google Fonts.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#bai-tap">Xem 13 bài tập →</a>
+            <a class="btn btn-ghost" href="https://github.com/pistachioinanutshell/ueh-ptudtmdt-btcn" target="_blank" rel="noopener">Source code trên GitHub</a>
+          </div>
+          <ul class="hero-tags" aria-label="Công cụ đã dùng">
+            <li>🧱 HTML5</li>
+            <li>🎨 CSS3</li>
+            <li>🚀 GitHub Pages</li>
+          </ul>
+        </div>
+
+        <aside class="id-card" aria-label="Thông tin sinh viên">
+          <span class="id-hole" aria-hidden="true"></span>
+          <div class="id-top">
+            <span>UEH · Student card</span>
+            <span>Lab 04</span>
+          </div>
+          <div class="blend-avatar avatar">
+            <img src="images/avatar.png" alt="Ảnh minh họa chân dung Thiên An đang uống trà sữa">
+          </div>
+          <h2 class="id-name">Nguyễn Quỳnh Thiên An</h2>
+          <p class="id-role">Phát triển ứng dụng TMĐT</p>
+          <dl class="id-info">
+            <div><dt>MSSV</dt><dd>88243020275</dd></div>
+            <div><dt>Lớp HP</dt><dd>[Mã lớp học phần]</dd></div>
+            <div>
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/pistachioinanutshell" target="_blank" rel="noopener">@pistachioinanutshell</a></dd>
+            </div>
+          </dl>
+          <div class="id-barcode" aria-hidden="true"></div>
+
+          <span class="float-sticker s1" aria-hidden="true">♡</span>
+          <span class="float-sticker s2" aria-hidden="true">{ css }</span>
+          <span class="float-sticker s3" aria-hidden="true">✿</span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== DẢI CHỮ CHẠY ========== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>color</span><span class="m-dot">✿</span>
+        <span>selectors</span><span class="m-dot">♡</span>
+        <span>:hover</span><span class="m-dot">✿</span>
+        <span>cascade</span><span class="m-dot">♡</span>
+        <span>box model</span><span class="m-dot">✿</span>
+        <span>background-position</span><span class="m-dot">♡</span>
+        <span>rem</span><span class="m-dot">✿</span>
+        <span>text-shadow</span><span class="m-dot">♡</span>
+        <!-- lặp lại lần 2 để chạy liền mạch -->
+        <span>color</span><span class="m-dot">✿</span>
+        <span>selectors</span><span class="m-dot">♡</span>
+        <span>:hover</span><span class="m-dot">✿</span>
+        <span>cascade</span><span class="m-dot">♡</span>
+        <span>box model</span><span class="m-dot">✿</span>
+        <span>background-position</span><span class="m-dot">♡</span>
+        <span>rem</span><span class="m-dot">✿</span>
+        <span>text-shadow</span><span class="m-dot">♡</span>
+      </div>
+    </div>
+
+    <!-- ========== 01 · GIỚI THIỆU ========== -->
+    <section id="gioi-thieu" class="section">
+      <div class="container intro">
+        <div class="section-head">
+          <span class="eyebrow">01 · Giới thiệu</span>
+          <h2>Vì sao lại là CSS?</h2>
+        </div>
+        <div class="intro-body">
+          <p>
+            Lab 04 là bước mình chuyển từ việc <em>viết nội dung</em> bằng HTML sang
+            <em>trình bày nội dung</em> bằng CSS. Trên trang mẫu “Share Your Travels”,
+            mình lần lượt thêm style theo ba cách, thử các loại selector, quan sát cascade,
+            rồi chỉnh box model, nền, font chữ và đoạn văn qua 13 bài tập.
+          </p>
+          <p>
+            Mình nhận ra CSS quyết định gần như mọi thứ người dùng cảm nhận được: màu sắc,
+            khoảng cách, bố cục và độ dễ đọc. Cùng một nội dung, khi được trình bày gọn gàng
+            và nhất quán, trang web sẽ dễ dùng và đáng tin hơn. Điều này đặc biệt quan trọng
+            với website thương mại điện tử, nơi giao diện ảnh hưởng trực tiếp đến quyết định mua hàng.
+          </p>
+        </div>
+        <ul class="stats">
+          <li><strong>13</strong><span>bài tập</span></li>
+          <li><strong>4</strong><span>nhóm chủ đề</span></li>
+          <li><strong>100%</strong><span>đã hoàn thành</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 02 · DANH SÁCH EXERCISE ========== -->
+    <section id="bai-tap" class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">02 · Bài tập</span>
+          <h2>Danh sách Exercise</h2>
+          <p class="section-desc">Bấm vào từng bài để xem kết quả chạy thực tế trên GitHub Pages.</p>
+        </div>
+
+        <div class="groups">
+          <!-- Nhóm 1 -->
+          <article class="group group-pistachio">
+            <header class="group-head">
+              <div class="group-meta">
+                <span class="group-range">4.1 – 4.3</span>
+                <span class="group-count">3 bài</span>
+              </div>
+              <h3>Ba cách thêm CSS</h3>
+              <p>Adding Styles · Embedded · External Style Sheets</p>
+            </header>
+            <ul class="ex-list">
+              <li><a href="Lab04/Exercise01/lab04-exercise01.html">
+                <span class="ex-num">4.1</span>
+                <span class="ex-name">Adding Styles<small>Inline style đổi màu chữ và màu nền cho h1</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="Lab04/Exercise02/lab04-exercise02.html">
+                <span class="ex-num">4.2</span>
+                <span class="ex-name">Embedded Style Sheets<small>Thẻ &lt;style&gt;, grouped selector và thứ tự cascade</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="Lab04/Exercise03/lab04-exercise03.html">
+                <span class="ex-num">4.3</span>
+                <span class="ex-name">External Style Sheets<small>File .css riêng, liên kết bằng thẻ &lt;link&gt;</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+          </article>
+
+          <!-- Nhóm 2 -->
+          <article class="group group-peach">
+            <header class="group-head">
+              <div class="group-meta">
+                <span class="group-range">4.4 – 4.7</span>
+                <span class="group-count">4 bài</span>
+              </div>
+              <h3>CSS Selectors</h3>
+              <p>Element · Class · ID · Attribute · Pseudo-class · Contextual</p>
+            </header>
+            <ul class="ex-list">
+              <li><a href="Lab04/Exercise04/lab04-exercise04.html">
+                <span class="ex-num">4.4</span>
+                <span class="ex-name">Element, Class &amp; ID<small>#reviews, h3#reviews và .first</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="Lab04/Exercise05/lab04-exercise05.html">
+                <span class="ex-num">4.5</span>
+                <span class="ex-name">Attribute Selectors<small>[title], =, *= và ^=</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="Lab04/Exercise06/lab04-exercise06.html">
+                <span class="ex-num">4.6</span>
+                <span class="ex-name">Pseudo Selectors &amp; Lists<small>:link, :visited, :hover và menu ngang</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="Lab04/Exercise07/lab04-exercise07.html">
+                <span class="ex-num">4.7</span>
+                <span class="ex-name">Contextual Selectors<small>Hậu duệ, con trực tiếp (&gt;), anh em (+, ~)</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+          </article>
+
+          <!-- Nhóm 3 -->
+          <article class="group group-sky">
+            <header class="group-head">
+              <div class="group-meta">
+                <span class="group-range">4.8 – 4.10</span>
+                <span class="group-count">3 bài</span>
+              </div>
+              <h3>Cascade, Box Model &amp; Background</h3>
+              <p>Specificity · Margin · Border · Padding · Sprite</p>
+            </header>
+            <ul class="ex-list">
+              <li><a href="Lab04/Exercise08/lab04-exercise08.html">
+                <span class="ex-num">4.8</span>
+                <span class="ex-name">CSS Cascade<small>Element &lt; class &lt; id</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="Lab04/Exercise09/lab04-exercise09.html">
+                <span class="ex-num">4.9</span>
+                <span class="ex-name">Borders, Margins &amp; Padding<small>CSS reset và box model của figure</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="Lab04/Exercise10/lab04-exercise10.html">
+                <span class="ex-num">4.10</span>
+                <span class="ex-name">Background Style<small>Ảnh nền, background-position và sprite</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+          </article>
+
+          <!-- Nhóm 4 -->
+          <article class="group group-pink">
+            <header class="group-head">
+              <div class="group-meta">
+                <span class="group-range">4.11 – 4.13</span>
+                <span class="group-count">3 bài</span>
+              </div>
+              <h3>Font chữ &amp; đoạn văn</h3>
+              <p>Font Sizes · Fonts · Paragraphs</p>
+            </header>
+            <ul class="ex-list">
+              <li><a href="Lab04/Exercise11/lab04-exercise11.html">
+                <span class="ex-num">4.11</span>
+                <span class="ex-name">CSS Font Sizes<small>Đơn vị px, % và rem</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="Lab04/Exercise12/lab04-exercise12.html">
+                <span class="ex-num">4.12</span>
+                <span class="ex-name">CSS Fonts<small>Google Fonts: Lobster và Lato</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="Lab04/Exercise13/lab04-exercise13.html">
+                <span class="ex-num">4.13</span>
+                <span class="ex-name">CSS Paragraphs<small>text-align, text-indent, letter-spacing, text-shadow</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="groups-note">
+          Muốn xem mã nguồn?
+          <a href="https://github.com/pistachioinanutshell/ueh-ptudtmdt-btcn/tree/main/CSS-coban/Lab04" target="_blank" rel="noopener">Mở thư mục Lab04 trên GitHub ↗</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== 03 · KIẾN THỨC ĐÃ HỌC ========== -->
+    <section id="kien-thuc" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">03 · Kiến thức</span>
+          <h2>Những điều mình đã học được</h2>
+        </div>
+
+        <div class="knowledge">
+          <article class="k-card">
+            <span class="k-icon" aria-hidden="true">🎨</span>
+            <h3>Ba “nơi ở” của CSS</h3>
+            <p>Inline nhanh để thử nhưng rối khi trang lớn; CSS nhúng trong &lt;style&gt; tiện cho một trang; còn file .css riêng là cách mình chọn khi nhiều trang dùng chung giao diện: sửa một chỗ, cả website đổi theo.</p>
+          </article>
+          <article class="k-card">
+            <span class="k-icon" aria-hidden="true">🎯</span>
+            <h3>Chọn đúng phần tử</h3>
+            <p>Element chọn diện rộng, class gom nhóm, id nhắm đúng một phần tử. Mình còn biết lọc theo thuộc tính (<code>[title^="Calgary"]</code>), theo trạng thái (<code>:hover</code>) và theo quan hệ (<code>section&gt;p</code>, <code>h3+p</code>, <code>h3~p</code>).</p>
+          </article>
+          <article class="k-card">
+            <span class="k-icon" aria-hidden="true">⚖️</span>
+            <h3>Ai thắng khi “cãi nhau”?</h3>
+            <p>Khi nhiều quy tắc cùng nhắm một phần tử, trình duyệt so độ cụ thể trước: inline &gt; id &gt; class &gt; element. Nếu ngang nhau thì quy tắc viết sau thắng. Hiểu điều này giúp mình hết cảnh sửa mãi mà màu không đổi.</p>
+          </article>
+          <article class="k-card">
+            <span class="k-icon" aria-hidden="true">📦</span>
+            <h3>Mọi thứ đều là chiếc hộp</h3>
+            <p>Content được bọc bởi padding, border rồi margin. CSS reset giúp mình bắt đầu từ con số 0 thay vì phụ thuộc mặc định của trình duyệt, và mình hiểu vì sao margin dọc của hai khối kề nhau lại gộp làm một.</p>
+          </article>
+          <article class="k-card">
+            <span class="k-icon" aria-hidden="true">🖼️</span>
+            <h3>Nền, ảnh nền và sprite</h3>
+            <p>Ngoài background-color, mình dùng ảnh nền với no-repeat và background-position để căn icon. Kỹ thuật sprite gom nhiều icon vào một ảnh, rồi dùng tọa độ âm để “cắt” đúng icon cần hiển thị.</p>
+          </article>
+          <article class="k-card">
+            <span class="k-icon" aria-hidden="true">🔤</span>
+            <h3>Chữ dễ đọc, đoạn dễ nhìn</h3>
+            <p>Mình đặt cỡ chữ bằng rem để co giãn theo cỡ gốc, nhúng font từ Google Fonts, rồi tinh chỉnh đoạn văn bằng text-align, text-indent, line-height, letter-spacing và text-shadow.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 04 · TỰ ĐÁNH GIÁ ========== -->
+    <section id="tu-danh-gia" class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">04 · Tự đánh giá</span>
+          <h2>Nhìn lại sau Lab 04</h2>
+        </div>
+
+        <div class="reflect">
+          <article class="reflect-card">
+            <p>
+              Sau Lab 04, mình hiểu CSS không chỉ để “tô màu” mà là cách tổ chức giao diện có hệ thống:
+              tách style ra file riêng, chọn đúng phần tử bằng selector và biết vì sao một quy tắc được ưu tiên.
+              Exercise 4.8 khó nhất với mình vì phải tự suy luận độ ưu tiên giữa element, class và id.
+              Exercise 4.10 hữu ích nhất, vì kỹ thuật sprite giúp giảm số ảnh cần tải.
+              Với website thương mại điện tử, mình có thể dùng box model để làm thẻ sản phẩm gọn gàng,
+              pseudo-class cho menu và nút “Mua ngay” có hiệu ứng hover, cùng font và line-height giúp
+              khu vực đánh giá dễ đọc. Mình cần luyện thêm bố cục responsive và cách đặt tên class nhất quán.
+            </p>
+            <p class="reflect-sign">— Thiên An ✿</p>
+          </article>
+
+          <div class="ecom">
+            <h3>Áp dụng cho website TMĐT</h3>
+            <ul class="ecom-list">
+              <li><span class="ecom-icon" aria-hidden="true">🛍️</span>
+                <div><strong>Thẻ sản phẩm</strong>Padding, border-radius và đổ bóng nhẹ để ảnh, tên, giá tách bạch.</div></li>
+              <li><span class="ecom-icon" aria-hidden="true">🧭</span>
+                <div><strong>Menu &amp; danh mục</strong>list-style: none, display: inline và :hover như bài 4.6.</div></li>
+              <li><span class="ecom-icon" aria-hidden="true">🛒</span>
+                <div><strong>Nút mua hàng</strong>Màu nhấn nổi bật, trạng thái hover và focus rõ ràng.</div></li>
+              <li><span class="ecom-icon" aria-hidden="true">⭐</span>
+                <div><strong>Khu vực đánh giá</strong>Line-height thoáng, chữ phụ cho tên và ngày như class .first ở bài 4.4.</div></li>
+              <li><span class="ecom-icon" aria-hidden="true">🎨</span>
+                <div><strong>Nhận diện nhất quán</strong>Một file CSS chung cho màu, khoảng cách và kiểu chữ toàn site.</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="blend-avatar footer-avatar"><img src="images/avatar.png" alt=""></span>
+        <p>Làm bằng HTML &amp; CSS, thêm chút trà sữa 🧋<br>© 2026 Nguyễn Quỳnh Thiên An</p>
+      </div>
+      <p><a href="#top">Lên đầu trang ↑</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
