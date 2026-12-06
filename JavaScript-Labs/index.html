@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thiên An · JavaScript Labs (Lab 08 – 10)</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <meta name="description" content="Portfolio bài thực hành JavaScript (Lab 08, 09, 10) của Nguyễn Quỳnh Thiên An">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">
+        <span class="blend-avatar logo-avatar"><img src="images/avatar.png" alt=""></span>
+        <span>An<span class="logo-dot">✿</span>JS Notebook</span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <ul>
+          <li><a href="#gioi-thieu">Giới thiệu</a></li>
+          <li><a href="#danh-sach-lab">Các bài Lab</a></li>
+          <li><a href="#kien-thuc">Kiến thức</a></li>
+          <li><a href="#tu-danh-gia">Tự đánh giá</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ========== HERO + THẺ SINH VIÊN ========== -->
+    <section class="hero-wrap">
+      <div class="hero container">
+        <div class="hero-text">
+          <p class="sticker">Chương 4 · JavaScript Labs</p>
+          <h1>Xin chào, mình là <span class="highlight">Thiên An</span></h1>
+          <p class="lead">
+            Đây là sổ tay ghi lại hành trình mình học JavaScript qua 03 bài thực hành:
+            từ cú pháp nền tảng <code>alert()</code>, thao tác <code>DOM &amp; Events</code>
+            cho đến thư viện <code>jQuery</code>.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#danh-sach-lab">Xem 03 bài Lab →</a>
+            <a class="btn btn-ghost" href="https://github.com/pistachioinanutshell/ueh-ptudtmdt-btcn" target="_blank" rel="noopener">Source code trên GitHub</a>
+          </div>
+          <ul class="hero-tags" aria-label="Công cụ đã dùng">
+            <li>⚡ JavaScript</li>
+            <li>🌳 DOM &amp; Events</li>
+            <li>✨ jQuery</li>
+            <li>🚀 GitHub Pages</li>
+          </ul>
+        </div>
+
+        <aside class="id-card" aria-label="Thông tin sinh viên">
+          <span class="id-hole" aria-hidden="true"></span>
+          <div class="id-top">
+            <span>UEH · Student card</span>
+            <span>JS Labs</span>
+          </div>
+          <div class="blend-avatar avatar">
+            <img src="images/avatar.png" alt="Ảnh minh họa chân dung Thiên An đang uống trà sữa">
+          </div>
+          <h2 class="id-name">Nguyễn Quỳnh Thiên An</h2>
+          <p class="id-role">Phát triển ứng dụng TMĐT</p>
+          <dl class="id-info">
+            <div><dt>MSSV</dt><dd>88243020275</dd></div>
+            <div><dt>Lớp HP</dt><dd>26C3INF50902701</dd></div>
+            <div>
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/pistachioinanutshell" target="_blank" rel="noopener">@pistachioinanutshell</a></dd>
+            </div>
+          </dl>
+          <div class="id-barcode" aria-hidden="true"></div>
+
+          <span class="float-sticker s1" aria-hidden="true">♡</span>
+          <span class="float-sticker s2" aria-hidden="true">{ js }</span>
+          <span class="float-sticker s3" aria-hidden="true">✿</span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== DẢI CHỮ CHẠY ========== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>console.log()</span><span class="m-dot">✿</span>
+        <span>functions</span><span class="m-dot">♡</span>
+        <span>objects</span><span class="m-dot">✿</span>
+        <span>arrays</span><span class="m-dot">♡</span>
+        <span>DOM</span><span class="m-dot">✿</span>
+        <span>addEventListener</span><span class="m-dot">♡</span>
+        <span>jQuery</span><span class="m-dot">✿</span>
+        <span>jqXHR</span><span class="m-dot">♡</span>
+        <!-- lặp lại lần 2 để chạy liền mạch -->
+        <span>console.log()</span><span class="m-dot">✿</span>
+        <span>functions</span><span class="m-dot">♡</span>
+        <span>objects</span><span class="m-dot">✿</span>
+        <span>arrays</span><span class="m-dot">♡</span>
+        <span>DOM</span><span class="m-dot">✿</span>
+        <span>addEventListener</span><span class="m-dot">♡</span>
+        <span>jQuery</span><span class="m-dot">✿</span>
+        <span>jqXHR</span><span class="m-dot">♡</span>
+      </div>
+    </div>
+
+    <!-- ========== 01 · GIỚI THIỆU ========== -->
+    <section id="gioi-thieu" class="section">
+      <div class="container intro">
+        <div class="section-head">
+          <span class="eyebrow">01 · Giới thiệu</span>
+          <h2>Vì sao cần JavaScript?</h2>
+        </div>
+        <div class="intro-body">
+          <p>
+            Nếu HTML là bộ khung và CSS tạo nên diện mạo, thì JavaScript là phần mang lại
+            <em>sự sống và khả năng tương tác</em> cho trang web. Qua 03 bài thực hành
+            <strong>Lab 08, Lab 09 và Lab 10</strong>, mình từng bước làm quen từ cú pháp cơ bản,
+            điều khiển cây DOM, bắt sự kiện người dùng cho đến việc viết code gọn gàng hơn với jQuery.
+          </p>
+          <p>
+            Trong phát triển ứng dụng thương mại điện tử, JavaScript đóng vai trò cốt lõi để nâng cao
+            trải nghiệm mua sắm: từ việc kiểm tra hợp lệ dữ liệu biểu mẫu, tính toán giỏ hàng tức thì,
+            lọc sản phẩm cho đến các hiệu ứng chuyển động mượt mà ngay trên trình duyệt.
+          </p>
+        </div>
+        <ul class="stats">
+          <li><strong>03</strong><span>bài Lab thực hành</span></li>
+          <li><strong>11+</strong><span>bài tập Lab 08</span></li>
+          <li><strong>100%</strong><span>triển khai Pages</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 02 · DANH SÁCH 03 BÀI LAB ========== -->
+    <section id="danh-sach-lab" class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">02 · Danh sách bài thực hành</span>
+          <h2>Truy cập 03 bài Lab JavaScript</h2>
+          <p class="section-desc">Bấm vào từng bài Lab để mở trang danh sách Exercise và xem kết quả chạy thực tế.</p>
+        </div>
+
+        <div class="groups">
+          <!-- Lab 08 -->
+          <article class="group group-pistachio">
+            <header class="group-head">
+              <div class="group-meta">
+                <span class="group-range">Lab 08</span>
+                <span class="group-count">Exercise 8.1 – 8.11</span>
+              </div>
+              <h3>JavaScript 1: Language Foundations</h3>
+              <p>Cú pháp cơ bản · Console · Objects · Arrays · Functions</p>
+            </header>
+            <ul class="ex-list">
+              <li><a href="Lab08/index.html">
+                <span class="ex-num">Lab 08</span>
+                <span class="ex-name">Mở trang tổng hợp Lab 08<small>Xem đầy đủ 11 Exercise nền tảng ngôn ngữ JavaScript</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+          </article>
+
+          <!-- Lab 09 -->
+          <article class="group group-peach">
+            <header class="group-head">
+              <div class="group-meta">
+                <span class="group-range">Lab 09</span>
+                <span class="group-count">DOM &amp; Events</span>
+              </div>
+              <h3>JavaScript 2: DOM and Events</h3>
+              <p>Truy xuất DOM · Xử lý sự kiện · Form &amp; Validation</p>
+            </header>
+            <ul class="ex-list">
+              <li><a href="Lab09/index.html">
+                <span class="ex-num">Lab 09</span>
+                <span class="ex-name">Mở trang tổng hợp Lab 09<small>Thao tác phần tử HTML, sự kiện click/mouse và kiểm tra Form</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+          </article>
+
+          <!-- Lab 10 -->
+          <article class="group group-sky">
+            <header class="group-head">
+              <div class="group-meta">
+                <span class="group-range">Lab 10</span>
+                <span class="group-count">jQuery</span>
+              </div>
+              <h3>JavaScript 3: jQuery</h3>
+              <p>Selectors · Events · Animation · GET Requests (jqXHR)</p>
+            </header>
+            <ul class="ex-list">
+              <li><a href="Lab10/index.html">
+                <span class="ex-num">Lab 10</span>
+                <span class="ex-name">Mở trang tổng hợp Lab 10<small>Tạo hiệu ứng, thao tác DOM nhanh và gọi dữ liệu với jQuery</small></span>
+                <span class="ex-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+          </article>
+
+          <!-- Kho lưu trữ -->
+          <article class="group group-pink">
+            <header class="group-head">
+              <div class="group-meta">
+                <span class="group-range">GitHub</span>
+                <span class="group-count">Source Code</span>
+              </div>
+              <h3>Mã nguồn &amp; Tài liệu</h3>
+              <p>Repository · README.md · Lịch sử Commit</p>
+            </header>
+            <ul class="ex-list">
+              <li><a href="https://github.com/pistachioinanutshell/ueh-ptudtmdt-btcn/tree/main/JavaScript-Labs" target="_blank" rel="noopener">
+                <span class="ex-num">Repo</span>
+                <span class="ex-name">Xem thư mục JavaScript-Labs<small>Kiểm tra cấu trúc thư mục và mã nguồn trên GitHub</small></span>
+                <span class="ex-arrow" aria-hidden="true">↗</span></a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 03 · KIẾN THỨC ĐÃ HỌC ========== -->
+    <section id="kien-thuc" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">03 · Kiến thức &amp; kỹ năng</span>
+          <h2>Những điều mình tiếp thu qua 03 bài Lab</h2>
+        </div>
+
+        <div class="knowledge">
+          <article class="k-card">
+            <span class="k-icon" aria-hidden="true">⚡</span>
+            <h3>Lab 08 · Nhúng JS &amp; Debug Console</h3>
+            <p>Biết cách nhúng JS trực tiếp, tách file ngoài trong thư mục <code>js/</code>, dùng thẻ <code>&lt;noscript&gt;</code> dự phòng và tận dụng <code>console.log/warn/error</code> để tìm lỗi cú pháp nhanh hơn.</p>
+          </article>
+          <article class="k-card">
+            <span class="k-icon" aria-hidden="true">🧩</span>
+            <h3>Lab 08 · Hàm, Mảng &amp; Đối tượng</h3>
+            <p>Nắm rõ phạm vi biến (<code>var</code> cục bộ vs toàn cục), truyền hàm ẩn danh làm tham số, thao tác mảng với <code>push/unshift</code> và tạo đối tượng bằng constructor function cùng vòng lặp <code>for...in</code>.</p>
+          </article>
+          <article class="k-card">
+            <span class="k-icon" aria-hidden="true">🌳</span>
+            <h3>Lab 09 · Thao tác cây DOM</h3>
+            <p>Truy xuất phần tử HTML linh hoạt, đọc và cập nhật nội dung, thuộc tính, CSS cũng như tạo mới, chèn thêm hoặc xóa nút phần tử trực tiếp trên trang mà không cần tải lại.</p>
+          </article>
+          <article class="k-card">
+            <span class="k-icon" aria-hidden="true">🖱️</span>
+            <h3>Lab 09 · Sự kiện &amp; Kiểm tra Form</h3>
+            <p>Lắng nghe tương tác người dùng như <code>click</code>, <code>mouseover</code>, <code>mouseout</code>; kết hợp kiểm tra dữ liệu đầu vào của biểu mẫu trước khi gửi để giảm sai sót.</p>
+          </article>
+          <article class="k-card">
+            <span class="k-icon" aria-hidden="true">✨</span>
+            <h3>Lab 10 · jQuery Selectors &amp; Hiệu ứng</h3>
+            <p>Cài đặt thư viện jQuery, chọn phần tử và gắn sự kiện ngắn gọn hơn, đồng thời xây dựng các hiệu ứng ẩn/hiện và hoạt ảnh (Animation) mượt mà cho giao diện.</p>
+          </article>
+          <article class="k-card">
+            <span class="k-icon" aria-hidden="true">🌐</span>
+            <h3>Lab 10 · GET Requests &amp; jqXHR</h3>
+            <p>Thực hiện gửi yêu cầu HTTP GET bất đồng bộ và xử lý dữ liệu trả về thông qua đối tượng <code>jqXHR</code> để cập nhật nội dung trang web linh hoạt.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 04 · TỰ ĐÁNH GIÁ ========== -->
+    <section id="tu-danh-gia" class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">04 · Tự đánh giá</span>
+          <h2>Nhìn lại sau chuỗi bài thực hành JS</h2>
+        </div>
+
+        <div class="reflect">
+          <article class="reflect-card">
+            <p>
+              Hoàn thành chuỗi bài thực hành JavaScript giúp mình hiểu cách biến một trang web tĩnh thành
+              ứng dụng có khả năng phản hồi thực sự. Mình đặc biệt ấn tượng với cách tổ chức hàm, đối tượng
+              ở Lab 08 và tư duy bắt sự kiện DOM ở Lab 09. Phần thử thách nhất đối với mình là cơ chế truyền
+              hàm ẩn danh và xử lý bất đồng bộ, nhưng khi quen dùng Browser Console để kiểm tra từng biến thì
+              mọi thứ rõ ràng hơn nhiều. Với nền tảng này, mình có thể tự xây dựng giỏ hàng tính tổng tiền tự
+              động, kiểm tra form đăng ký, cập nhật thông tin sản phẩm và tạo hiệu ứng tương tác cho website
+              thương mại điện tử. Thời gian tới, mình sẽ rèn thêm cú pháp ES6+ và cách tổ chức code sạch hơn.
+            </p>
+            <p class="reflect-sign">— Thiên An ✿</p>
+          </article>
+
+          <div class="ecom">
+            <h3>Ứng dụng vào website TMĐT</h3>
+            <ul class="ecom-list">
+              <li><span class="ecom-icon" aria-hidden="true">🛒</span>
+                <div><strong>Giỏ hàng thông minh</strong>Tự động tính thành tiền, thuế và cập nhật số lượng như logic Lab 08.</div></li>
+              <li><span class="ecom-icon" aria-hidden="true">📝</span>
+                <div><strong>Kiểm tra biểu mẫu</strong>Báo lỗi tức thì khi khách nhập thiếu email, số điện thoại khi thanh toán.</div></li>
+              <li><span class="ecom-icon" aria-hidden="true">🖼️</span>
+                <div><strong>Tương tác sản phẩm</strong>Đổi ảnh xem trước khi rê chuột, phóng to ảnh hoặc lọc sản phẩm theo danh mục.</div></li>
+              <li><span class="ecom-icon" aria-hidden="true">✨</span>
+                <div><strong>Hiệu ứng mượt mà</strong>Dùng jQuery tạo thông báo thêm giỏ hàng thành công và menu đóng/mở gọn gàng.</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="blend-avatar footer-avatar"><img src="images/avatar.png" alt=""></span>
+        <p>Làm bằng HTML, CSS &amp; JavaScript, thêm chút trà sữa 🧋<br>© 2026 Nguyễn Quỳnh Thiên An</p>
+      </div>
+      <p><a href="#top">Lên đầu trang ↑</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
