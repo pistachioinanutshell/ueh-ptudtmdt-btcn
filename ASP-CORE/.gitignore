@@ -1,0 +1,33 @@
+## Bao mat cau hinh & thong tin nhay cam
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+*.env
+.env*
+secrets.json
+
+## Thu muc build, publish va file nen
+[Bb]in/
+[Oo]bj/
+publish/
+*.zip
+artifacts/
+out/
+
+## File tam cua Visual Studio / VS Code / Codespaces
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+## Log va file he thong
+logs/
+*.log
+.DS_Store
+Thumbs.db
