@@ -8,7 +8,8 @@ figure {
    width: 150px;
    top: 150px;
    left: 200px;
-
+   position:absolute;
+   z-index: -1;
 }
 
 figcaption {
@@ -17,5 +18,6 @@ figcaption {
    padding: 5px;
    top: 90px;
    left: 140px;
-
+   position:absolute;
+   z-index: 1; 
 }
