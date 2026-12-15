@@ -52,3 +52,6 @@ footer {
    margin: 3px 3px 10px 3px;
    padding: 5px;
 }   
+nav select {
+    display: none;
+}
