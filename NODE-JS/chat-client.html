@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Node.js Socket.IO Chat</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 32px auto; padding: 0 16px; }
+    h1 { color: #174a7e; }
+    #messages { list-style: none; padding: 12px; min-height: 220px; border: 1px solid #ccc; border-radius: 8px; }
+    #messages li { padding: 7px 0; border-bottom: 1px solid #eee; overflow-wrap: anywhere; }
+    input, button { padding: 10px; margin: 4px 0; }
+    #message { width: min(65%, 430px); }
+    .hint { color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Chat thời gian thực với Socket.IO</h1>
+  <p class="hint">Mở trang này trên hai tab hoặc hai trình duyệt để thử gửi nhận tin nhắn.</p>
+
+  <label>
+    Tên người dùng:
+    <input id="username" value="Sinh viên" maxlength="30">
+  </label>
+
+  <ul id="messages"></ul>
+
+  <form id="chat-form">
+    <input id="message" placeholder="Nhập tin nhắn..." autocomplete="off" required>
+    <button type="submit">Gửi</button>
+  </form>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const form = document.getElementById("chat-form");
+    const usernameInput = document.getElementById("username");
+    const messageInput = document.getElementById("message");
+    const messages = document.getElementById("messages");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      socket.emit("chat message", {
+        username: usernameInput.value,
+        message: messageInput.value
+      });
+
+      messageInput.value = "";
+      messageInput.focus();
+    });
+
+    socket.on("chat message", (data) => {
+      const item = document.createElement("li");
+      // Dùng textContent để hiển thị an toàn, không diễn giải nội dung như HTML
+      item.textContent = `[${data.time}] ${data.username}: ${data.message}`;
+      messages.appendChild(item);
+      messages.scrollTop = messages.scrollHeight;
+    });
+
+    socket.on("connect", () => console.log("Connected:", socket.id));
+    socket.on("disconnect", () => console.log("Disconnected"));
+  </script>
+</body>
+</html>

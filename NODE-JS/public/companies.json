@@ -1,0 +1,7 @@
+[
+  { "symbol": "AMZN", "name": "Amazon", "sector": "Technology" },
+  { "symbol": "MSFT", "name": "Microsoft", "sector": "Technology" },
+  { "symbol": "NVDA", "name": "NVIDIA", "sector": "Semiconductors" },
+  { "symbol": "VNM", "name": "Vinamilk", "sector": "Consumer Goods" },
+  { "symbol": "FPT", "name": "FPT Corporation", "sector": "Technology" }
+]

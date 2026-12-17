@@ -1,0 +1,17 @@
+{
+  "name": "nodejs-express-learning-demo",
+  "version": "1.0.0",
+  "description": "Demo Express, middleware, dotenv, REST CRUD API, modules, Socket.IO and EJS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1",
+    "@supabase/supabase-js": "^2.90.1"
+  }
+}

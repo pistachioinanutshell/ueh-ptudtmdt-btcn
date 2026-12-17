@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1><%= title %></h1>
+  <p>Ví dụ kết hợp <strong>Express, REST API, EJS và Socket.IO</strong>.</p>
+
+  <section class="card">
+    <h2>Danh sách công ty (EJS)</h2>
+    <ul>
+      <% companies.forEach(company => { %>
+        <li><strong><%= company.symbol %></strong> – <%= company.name %> (<%= company.sector %>)</li>
+      <% }) %>
+    </ul>
+  </section>
+
+
+  <section class="card" id="supabase-company-section">
+    <h2>Company Database (Supabase)</h2>
+    <p>Chức năng mới: đọc, thêm, sửa và xóa công ty trên Supabase. API cũ dùng dữ liệu in-memory vẫn được giữ nguyên.</p>
+    <form id="company-form">
+      <input id="company-symbol" placeholder="Mã công ty (VD: ABC)" maxlength="12" required>
+      <input id="company-name" placeholder="Tên công ty" required>
+      <input id="company-sector" placeholder="Ngành" value="Technology">
+      <button type="submit">Thêm công ty vào Supabase</button>
+    </form>
+    <p id="db-status" role="status">Đang kiểm tra kết nối Supabase...</p>
+    <button type="button" id="refresh-companies">Tải danh sách từ Supabase</button>
+    <div style="overflow-x:auto">
+      <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;margin-top:12px">
+        <thead><tr><th>Mã</th><th>Tên công ty</th><th>Ngành</th><th>Thao tác</th></tr></thead>
+        <tbody id="supabase-company-list">
+          <tr><td colspan="4">Chưa tải dữ liệu.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Chat thời gian thực (Socket.IO)</h2>
+    <ul id="messages"></ul>
+    <form id="chat-form">
+      <input id="message" autocomplete="off" placeholder="Nhập tin nhắn..." required>
+      <button>Gửi</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Thử REST API</h2>
+    <p><a href="/api/companies" target="_blank">GET /api/companies</a></p>
+    <p><a href="/api/companies/FPT" target="_blank">GET /api/companies/FPT</a></p>
+    <p><a href="/api/companies/name/soft" target="_blank">GET /api/companies/name/soft</a></p>
+  </section>
+
+
+  <script>
+    const dbStatus = document.getElementById("db-status");
+    const companyList = document.getElementById("supabase-company-list");
+
+    async function loadSupabaseCompanies() {
+      dbStatus.textContent = "Đang tải dữ liệu...";
+      try {
+        const response = await fetch("/api/db/companies");
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Không thể tải dữ liệu");
+
+        companyList.replaceChildren();
+        if (result.length === 0) {
+          companyList.innerHTML = '<tr><td colspan="4">Chưa có công ty nào trong database.</td></tr>';
+        } else {
+          result.forEach(company => {
+            const row = document.createElement("tr");
+            [company.symbol, company.name, company.sector].forEach(value => {
+              const cell = document.createElement("td");
+              cell.textContent = value || "";
+              row.appendChild(cell);
+            });
+
+            const actionCell = document.createElement("td");
+            const editButton = document.createElement("button");
+            editButton.textContent = "Sửa";
+            editButton.addEventListener("click", () => editCompany(company));
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Xóa";
+            deleteButton.addEventListener("click", () => deleteCompany(company.symbol));
+            actionCell.append(editButton, deleteButton);
+            row.appendChild(actionCell);
+            companyList.appendChild(row);
+          });
+        }
+        dbStatus.textContent = "Đã kết nối Supabase. Số công ty: " + result.length;
+      } catch (error) {
+        dbStatus.textContent = "Chưa kết nối được Supabase: " + error.message;
+      }
+    }
+
+    document.getElementById("company-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const payload = {
+        symbol: document.getElementById("company-symbol").value,
+        name: document.getElementById("company-name").value,
+        sector: document.getElementById("company-sector").value
+      };
+      try {
+        const response = await fetch("/api/db/companies", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Không thể thêm");
+        event.target.reset();
+        document.getElementById("company-sector").value = "Technology";
+        await loadSupabaseCompanies();
+      } catch (error) {
+        dbStatus.textContent = "Lỗi: " + error.message;
+      }
+    });
+
+    async function editCompany(company) {
+      const name = prompt("Tên công ty mới:", company.name);
+      if (name === null) return;
+      const sector = prompt("Ngành mới:", company.sector);
+      if (sector === null) return;
+      try {
+        const response = await fetch("/api/db/companies/" + encodeURIComponent(company.symbol), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, sector })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Không thể cập nhật");
+        await loadSupabaseCompanies();
+      } catch (error) {
+        dbStatus.textContent = "Lỗi: " + error.message;
+      }
+    }
+
+    async function deleteCompany(symbol) {
+      if (!confirm("Xóa công ty " + symbol + " khỏi Supabase?")) return;
+      try {
+        const response = await fetch("/api/db/companies/" + encodeURIComponent(symbol), {
+          method: "DELETE"
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Không thể xóa");
+        await loadSupabaseCompanies();
+      } catch (error) {
+        dbStatus.textContent = "Lỗi: " + error.message;
+      }
+    }
+
+    document.getElementById("refresh-companies")
+      .addEventListener("click", loadSupabaseCompanies);
+    loadSupabaseCompanies();
+  </script>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("message");
+    const messages = document.getElementById("messages");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      socket.emit("chat message", input.value);
+      input.value = "";
+    });
+
+    socket.on("chat message", (message) => {
+      const item = document.createElement("li");
+      item.textContent = message;
+      messages.appendChild(item);
+    });
+  </script>
+</body>
+</html>
