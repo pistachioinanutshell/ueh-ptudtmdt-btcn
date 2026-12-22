@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using QLChiTieu.Data;
+using QLChiTieu.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 var app = builder.Build();
 

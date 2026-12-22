@@ -1,60 +1,25 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using QLChiTieu.Data;
 using QLChiTieu.Models;
-using QLChiTieu.Models.ViewModels;
+using QLChiTieu.Services;
 
 namespace QLChiTieu.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly AppDbContext _context;
+    private readonly IDashboardService _dashboardService;
 
-    public HomeController(AppDbContext context)
+    public HomeController(IDashboardService dashboardService)
     {
-        _context = context;
+        _dashboardService = dashboardService;
     }
 
-    public async Task<IActionResult> Index(int? month, int? year)
+    public async Task<IActionResult> Index(int? month, int? year, CancellationToken cancellationToken)
     {
         var selectedMonth = month is >= 1 and <= 12 ? month.Value : DateTime.Today.Month;
         var selectedYear = year is >= 2000 and <= 2100 ? year.Value : DateTime.Today.Year;
 
-        var monthlyTransactions = await _context.Transactions
-            .AsNoTracking()
-            .Where(t => t.TransactionDate.Month == selectedMonth && t.TransactionDate.Year == selectedYear)
-            .OrderByDescending(t => t.TransactionDate)
-            .ThenByDescending(t => t.Id)
-            .ToListAsync();
-
-        var categorySummaries = monthlyTransactions
-            .GroupBy(t => new
-            {
-                Category = string.IsNullOrWhiteSpace(t.Category) ? "Chưa phân loại" : t.Category,
-                t.Type
-            })
-            .Select(g => new CategorySummaryItem
-            {
-                Category = g.Key.Category,
-                Type = g.Key.Type,
-                TotalAmount = g.Sum(x => x.Amount),
-                Count = g.Count()
-            })
-            .OrderByDescending(x => x.TotalAmount)
-            .ToList();
-
-        var viewModel = new DashboardViewModel
-        {
-            SelectedMonth = selectedMonth,
-            SelectedYear = selectedYear,
-            TotalIncome = monthlyTransactions.Where(t => t.Type == TransactionOptions.Income).Sum(t => t.Amount),
-            TotalExpense = monthlyTransactions.Where(t => t.Type == TransactionOptions.Expense).Sum(t => t.Amount),
-            TotalTransactions = monthlyTransactions.Count,
-            RecentTransactions = monthlyTransactions.Take(8).ToList(),
-            CategorySummaries = categorySummaries
-        };
-
+        var viewModel = await _dashboardService.GetDashboardAsync(selectedMonth, selectedYear, cancellationToken);
         return View(viewModel);
     }
 
