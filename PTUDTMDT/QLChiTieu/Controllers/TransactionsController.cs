@@ -18,6 +18,10 @@ public class TransactionsController : Controller
     // GET: Transactions
     public async Task<IActionResult> Index(int? month, int? year, string? type, string? category, string? search)
     {
+        month = month is >= 1 and <= 12 ? month : null;
+        year = year is >= 2000 and <= 2100 ? year : null;
+        type = !string.IsNullOrWhiteSpace(type) && TransactionOptions.Types.Contains(type) ? type : null;
+
         var query = _context.Transactions.AsNoTracking().AsQueryable();
 
         if (year.HasValue)
@@ -30,7 +34,7 @@ public class TransactionsController : Controller
             query = query.Where(t => t.TransactionDate.Month == month.Value);
         }
 
-        if (!string.IsNullOrWhiteSpace(type) && TransactionOptions.Types.Contains(type))
+        if (type is not null)
         {
             query = query.Where(t => t.Type == type);
         }
@@ -238,6 +242,11 @@ public class TransactionsController : Controller
         if (!TransactionOptions.Types.Contains(transaction.Type))
         {
             ModelState.AddModelError(nameof(Transaction.Type), "Loại giao dịch phải là 'Income' hoặc 'Expense'.");
+        }
+
+        if (transaction.TransactionDate == default)
+        {
+            ModelState.AddModelError(nameof(Transaction.TransactionDate), "Vui lòng chọn ngày giao dịch.");
         }
     }
 }

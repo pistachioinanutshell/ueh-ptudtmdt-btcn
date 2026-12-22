@@ -17,64 +17,63 @@ build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.TargetFrameworkIdentifier = .NETCoreApp
 build_property.TargetFrameworkVersion = v10.0
-build_property.EntryPointFilePath = 
 build_property.RootNamespace = QLChiTieu
 build_property.RootNamespace = QLChiTieu
-build_property.ProjectDir = /workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/
+build_property.ProjectDir = /home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
-build_property.RazorLangVersion = 10.0
+build_property.RazorLangVersion = 9.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = /workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu
+build_property.MSBuildProjectDirectory = /home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Home/Index.cshtml]
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Home/Privacy.cshtml]
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9Qcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Shared/Error.cshtml]
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Vycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Shared/_ValidationScriptsPartial.cshtml]
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Transactions/Create.cshtml]
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Transactions/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVHJhbnNhY3Rpb25zL0NyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Transactions/Delete.cshtml]
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Transactions/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVHJhbnNhY3Rpb25zL0RlbGV0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Transactions/Details.cshtml]
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Transactions/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVHJhbnNhY3Rpb25zL0RldGFpbHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Transactions/Edit.cshtml]
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Transactions/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVHJhbnNhY3Rpb25zL0VkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Transactions/Index.cshtml]
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Transactions/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVHJhbnNhY3Rpb25zL0luZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/_ViewImports.cshtml]
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/_ViewStart.cshtml]
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Shared/_Layout.cshtml]
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-pm5cwtblwk
