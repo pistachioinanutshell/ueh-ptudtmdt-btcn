@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QLChiTieu")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6e4021b11c3abd66f008b33a5914c6d61a41b281")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fbc56791c858c6540d33f2f3ad08e78d373f827a")]
 [assembly: System.Reflection.AssemblyProductAttribute("QLChiTieu")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QLChiTieu")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

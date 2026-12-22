@@ -30,12 +30,24 @@ build_property._RazorSourceGeneratorDebug =
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Budgets/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQnVkZ2V0cy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Categories/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0ZWdvcmllcy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Home/Privacy.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9Qcml2YWN5LmNzaHRtbA==
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Reports/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVwb3J0cy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Settings/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2V0dGluZ3MvSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/Views/Shared/Error.cshtml]

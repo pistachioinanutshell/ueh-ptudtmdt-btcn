@@ -1,3 +1,6 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+}
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -11,25 +14,49 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm mb-3">
+            <div class="container">
                 <a class="navbar-brand fw-bold text-primary" asp-area="" asp-controller="Home" asp-action="Index">QLChiTieu</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+                        aria-expanded="false" aria-label="Mở menu điều hướng">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Tổng quan</a>
+                            <a class="nav-link @(currentController == "Home" ? "active fw-semibold text-primary" : "text-dark")"
+                               aria-current="@(currentController == "Home" ? "page" : null)"
+                               asp-area="" asp-controller="Home" asp-action="Index">Dashboard</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Transactions" asp-action="Index">Giao dịch</a>
+                            <a class="nav-link @(currentController == "Transactions" ? "active fw-semibold text-primary" : "text-dark")"
+                               aria-current="@(currentController == "Transactions" ? "page" : null)"
+                               asp-area="" asp-controller="Transactions" asp-action="Index">Giao dịch</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Transactions" asp-action="Create">+ Thêm mới</a>
+                            <a class="nav-link @(currentController == "Categories" ? "active fw-semibold text-primary" : "text-dark")"
+                               aria-current="@(currentController == "Categories" ? "page" : null)"
+                               asp-area="" asp-controller="Categories" asp-action="Index">Danh mục</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Budgets" ? "active fw-semibold text-primary" : "text-dark")"
+                               aria-current="@(currentController == "Budgets" ? "page" : null)"
+                               asp-area="" asp-controller="Budgets" asp-action="Index">Ngân sách</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Reports" ? "active fw-semibold text-primary" : "text-dark")"
+                               aria-current="@(currentController == "Reports" ? "page" : null)"
+                               asp-area="" asp-controller="Reports" asp-action="Index">Báo cáo</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Settings" ? "active fw-semibold text-primary" : "text-dark")"
+                               aria-current="@(currentController == "Settings" ? "page" : null)"
+                               asp-area="" asp-controller="Settings" asp-action="Index">Cài đặt</a>
                         </li>
                     </ul>
+                    <div class="d-flex">
+                        <a class="btn btn-primary btn-sm" asp-area="" asp-controller="Transactions" asp-action="Create">+ Thêm giao dịch</a>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -56,7 +83,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - QLChiTieu - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - QLChiTieu - Ứng dụng Quản lý Thu Chi
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

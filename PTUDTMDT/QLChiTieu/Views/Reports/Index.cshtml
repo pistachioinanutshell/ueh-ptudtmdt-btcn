@@ -1,0 +1,70 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Báo cáo tài chính";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h2 class="mb-0">Báo cáo thu chi năm @Model.SelectedYear</h2>
+        <small class="text-muted">Tổng hợp 12 tháng từ cơ sở dữ liệu SQLite</small>
+    </div>
+    <form method="get" asp-action="Index" class="d-flex align-items-center gap-2">
+        <input type="hidden" name="month" value="@Model.SelectedMonth" />
+        <select name="year" class="form-select form-select-sm" style="width: auto;">
+            @foreach (var y in Model.AvailableYears)
+            {
+                <option value="@y" selected="@(Model.SelectedYear == y)">Năm @y</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-sm btn-outline-primary">Xem</button>
+    </form>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Tháng</th>
+                        <th class="text-end">Tổng thu (VNĐ)</th>
+                        <th class="text-end">Tổng chi (VNĐ)</th>
+                        <th class="text-end">Chênh lệch (VNĐ)</th>
+                        <th class="text-end">Chi tiết</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.MonthlyComparison)
+                    {
+                        var diff = item.Income - item.Expense;
+                        <tr>
+                            <td class="fw-medium">@item.Label/@Model.SelectedYear</td>
+                            <td class="text-end text-success">@item.Income.ToString("N0") đ</td>
+                            <td class="text-end text-danger">@item.Expense.ToString("N0") đ</td>
+                            <td class="text-end fw-semibold @(diff >= 0 ? "text-primary" : "text-danger")">@diff.ToString("N0") đ</td>
+                            <td class="text-end">
+                                <a asp-controller="Transactions" asp-action="Index" asp-route-month="@item.Month" asp-route-year="@Model.SelectedYear" class="btn btn-sm btn-outline-secondary">
+                                    Xem giao dịch
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot class="table-light fw-bold">
+                    @{
+                        var yearIncome = Model.MonthlyComparison.Sum(m => m.Income);
+                        var yearExpense = Model.MonthlyComparison.Sum(m => m.Expense);
+                        var yearDiff = yearIncome - yearExpense;
+                    }
+                    <tr>
+                        <td>Tổng cả năm @Model.SelectedYear</td>
+                        <td class="text-end text-success">@yearIncome.ToString("N0") đ</td>
+                        <td class="text-end text-danger">@yearExpense.ToString("N0") đ</td>
+                        <td class="text-end @(yearDiff >= 0 ? "text-primary" : "text-danger")">@yearDiff.ToString("N0") đ</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>

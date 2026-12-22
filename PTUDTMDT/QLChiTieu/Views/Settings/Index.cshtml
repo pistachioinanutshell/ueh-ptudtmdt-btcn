@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Cài đặt hệ thống";
+    var totalTransactions = ViewData["TotalTransactions"] ?? 0;
+    var dbProvider = ViewData["DatabaseProvider"] ?? "SQLite";
+}
+
+<div class="mb-4">
+    <h2 class="mb-0">Cài đặt hệ thống</h2>
+    <small class="text-muted">Thông tin cấu hình ứng dụng Quản lý Chi Tiêu</small>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Cấu hình chung</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5 text-muted">Ứng dụng</dt>
+                    <dd class="col-sm-7 fw-medium">QLChiTieu (ASP.NET Core MVC)</dd>
+
+                    <dt class="col-sm-5 text-muted">Đơn vị tiền tệ</dt>
+                    <dd class="col-sm-7">VNĐ (đ)</dd>
+
+                    <dt class="col-sm-5 text-muted">Định dạng ngày</dt>
+                    <dd class="col-sm-7">dd/MM/yyyy</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Cơ sở dữ liệu</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5 text-muted">Provider</dt>
+                    <dd class="col-sm-7"><code>@dbProvider</code></dd>
+
+                    <dt class="col-sm-5 text-muted">Tổng số giao dịch</dt>
+                    <dd class="col-sm-7 fw-semibold">@totalTransactions</dd>
+
+                    <dt class="col-sm-5 text-muted">Khởi tạo tự động</dt>
+                    <dd class="col-sm-7"><span class="badge bg-success">EF Core Migrate khi khởi động</span></dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
