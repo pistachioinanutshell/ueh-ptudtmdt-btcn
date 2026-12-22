@@ -1,0 +1,46 @@
+@model Transaction
+@{
+    ViewData["Title"] = "Xóa giao dịch";
+    var isIncome = Model.Type == TransactionOptions.Income;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Xác nhận xóa giao dịch</h4>
+            </div>
+            <div class="card-body">
+                <p class="mb-3">Bạn có chắc chắn muốn xóa giao dịch sau không? Hành động này không thể hoàn tác.</p>
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">Tiêu đề</dt>
+                    <dd class="col-sm-8 fw-semibold">@Model.Title</dd>
+
+                    <dt class="col-sm-4 text-muted">Số tiền</dt>
+                    <dd class="col-sm-8 fw-bold @(isIncome ? "text-success" : "text-danger")">
+                        @(isIncome ? "+" : "-")@Model.Amount.ToString("N0") đ
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">Loại</dt>
+                    <dd class="col-sm-8">@TransactionOptions.GetDisplayName(Model.Type)</dd>
+
+                    <dt class="col-sm-4 text-muted">Danh mục</dt>
+                    <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Category) ? "Chưa phân loại" : Model.Category)</dd>
+
+                    <dt class="col-sm-4 text-muted">Ngày giao dịch</dt>
+                    <dd class="col-sm-8">@Model.TransactionDate.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-4 text-muted">Ghi chú</dt>
+                    <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Note) ? "—" : Model.Note)</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

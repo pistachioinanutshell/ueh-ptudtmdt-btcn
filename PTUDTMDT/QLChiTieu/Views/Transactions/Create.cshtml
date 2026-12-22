@@ -1,0 +1,77 @@
+@model Transaction
+@{
+    ViewData["Title"] = "Thêm giao dịch mới";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Thêm giao dịch thu chi</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label"></label>
+                        <input asp-for="Title" class="form-control" placeholder="VD: Lương tháng 12, Ăn trưa..." />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label asp-for="Amount" class="form-label"></label>
+                            <input asp-for="Amount" type="number" min="1" step="1000" class="form-control" placeholder="VD: 50000" />
+                            <span asp-validation-for="Amount" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="Type" class="form-label"></label>
+                            <select asp-for="Type" class="form-select">
+                                @foreach (var t in TransactionOptions.Types)
+                                {
+                                    <option value="@t">@TransactionOptions.GetDisplayName(t)</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Type" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label asp-for="Category" class="form-label"></label>
+                            <input asp-for="Category" class="form-control" list="categorySuggestions" placeholder="Chọn hoặc nhập danh mục..." />
+                            <datalist id="categorySuggestions">
+                                @foreach (var c in TransactionOptions.AllCategories)
+                                {
+                                    <option value="@c"></option>
+                                }
+                            </datalist>
+                            <span asp-validation-for="Category" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="TransactionDate" class="form-label"></label>
+                            <input asp-for="TransactionDate" type="date" class="form-control" />
+                            <span asp-validation-for="TransactionDate" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Note" class="form-label"></label>
+                        <textarea asp-for="Note" rows="3" class="form-control" placeholder="Ghi chú thêm (không bắt buộc)..."></textarea>
+                        <span asp-validation-for="Note" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+                        <button type="submit" class="btn btn-primary">Lưu giao dịch</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

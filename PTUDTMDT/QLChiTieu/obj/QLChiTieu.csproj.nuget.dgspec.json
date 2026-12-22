@@ -1,30 +1,30 @@
 {
   "format": 1,
   "restore": {
-    "/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/QLChiTieu.csproj": {}
+    "/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/QLChiTieu.csproj": {}
   },
   "projects": {
-    "/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/QLChiTieu.csproj": {
+    "/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/QLChiTieu.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/QLChiTieu.csproj",
+        "projectUniqueName": "/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/QLChiTieu.csproj",
         "projectName": "QLChiTieu",
-        "projectPath": "/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/QLChiTieu.csproj",
-        "packagesPath": "/home/vscode/.nuget/packages/",
-        "outputPath": "/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/obj/",
+        "projectPath": "/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/QLChiTieu.csproj",
+        "packagesPath": "/home/antigravity/.nuget/packages/",
+        "outputPath": "/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/vscode/.nuget/NuGet/NuGet.Config"
+          "/home/antigravity/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
+          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net10.0": {
-            "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {}
           }
@@ -39,12 +39,23 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "10.0.100"
       },
       "frameworks": {
         "net10.0": {
-          "framework": "net10.0",
           "targetAlias": "net10.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[10.0.*, )"
+            },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[10.0.*, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -64,7 +75,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.404/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.115/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
