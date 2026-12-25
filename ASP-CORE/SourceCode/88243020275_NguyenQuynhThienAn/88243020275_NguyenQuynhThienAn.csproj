@@ -6,6 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>aspnet-_88243020275_NguyenQuynhThienAn-8bd55a94-b5a0-4aec-8f00-c721f54ca78e</UserSecretsId>
     <RootNamespace>_88243020275_NguyenQuynhThienAn</RootNamespace>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DefaultItemExcludes>$(DefaultItemExcludes);publish/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
