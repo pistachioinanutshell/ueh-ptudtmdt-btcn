@@ -1,0 +1,55 @@
+@model HoaDon
+@{
+    ViewBag.Title = "Giỏ hàng";
+}
+<h1>Giỏ hàng của bạn</h1>
+@if (Model.ChiTietHoaDons.Count == 0)
+{
+    <p class="mb-3">Giỏ hàng đang trống.</p>
+}
+else
+{
+    <div class="table-card mb-4">
+        <table id="cartTable" class="table">
+            <thead>
+                <tr>
+                    <th>Số lượng</th><th>Sản phẩm</th>
+                    <th class="text-end">Giá</th><th class="text-end">Thành tiền</th><th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ct in Model.ChiTietHoaDons)
+                {
+                    <tr>
+                        <td>
+                            <form asp-action="UpdateCart" method="post" class="qty-form">
+                                <input type="hidden" name="maMovie" value="@ct.MaMovie" />
+                                <input type="number" name="soLuong" value="@ct.SoLuong" min="0" max="99"
+                                       class="form-control" aria-label="Số lượng @ct.MovieObj.Title" />
+                                <button type="submit" class="btn btn-ghost btn-sm">Cập nhật</button>
+                            </form>
+                        </td>
+                        <td>@ct.MovieObj.Title</td>
+                        <td class="text-end">@ct.MovieObj.Price.ToString("N0")</td>
+                        <td class="text-end">@((ct.SoLuong * ct.MovieObj.Price).ToString("N0"))</td>
+                        <td><a class="btn btn-danger-soft btn-sm" asp-action="RemoveFromCart" asp-route-maMovies="@ct.MaMovie">Remove</a></td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3" class="text-end"><b>Total:</b></td>
+                    <td class="text-end price">@Model.TongTien.ToString("N0")</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}
+<div class="hero-actions">
+    <a class="btn btn-ghost" asp-action="Index">Continue shopping</a>
+    @if (Model.ChiTietHoaDons.Count > 0)
+    {
+        <a class="btn btn-primary" asp-action="Checkout">Checkout now</a>
+    }
+</div>

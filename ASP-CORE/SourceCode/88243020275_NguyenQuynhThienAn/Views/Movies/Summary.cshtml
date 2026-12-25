@@ -1,0 +1,7 @@
+@model HoaDon
+<div class="cart-summary">
+    <b>Giỏ hàng của bạn:</b>
+    @Model.ChiTietHoaDons.Sum(x => x.SoLuong) sản phẩm,
+    @Model.TongTien.ToString("N0") ₫
+    <a asp-area="" asp-controller="Movies" asp-action="Checkout">Checkout</a>
+</div>

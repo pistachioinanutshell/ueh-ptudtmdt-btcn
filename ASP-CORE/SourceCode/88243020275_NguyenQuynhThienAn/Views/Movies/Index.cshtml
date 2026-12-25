@@ -1,77 +1,101 @@
-@model IEnumerable<_88243020275_NguyenQuynhThienAn.Models.Movie>
-
+@model IEnumerable<Movie>
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Cửa hàng phim";
+    ViewData["FullWidth"] = true;
+    string[] mau = { "group-pistachio", "group-peach", "group-sky", "group-pink" };
+    var i = 0;
+    int? dangChon = ViewBag.TheLoaiDangChon;
 }
 
-<h1>Index</h1>
+<div class="hero-wrap">
+    <section class="container hero">
+        <div>
+            <span class="sticker">Đặt trước phim sắp phát hành</span>
+            <h1>Chọn phim hay cùng <span class="highlight">Thiên An</span></h1>
+            <p class="lead">An Cinema là tiệm phim nhỏ, nơi bạn đặt trước những bộ phim sắp ra mắt và nhận hàng tận nhà.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#danh-sach-phim">Xem phim →</a>
+                <a class="btn btn-ghost" asp-action="Cart">Giỏ hàng</a>
+            </div>
+            <ul class="hero-tags">
+                @foreach (var g in (List<Genre>)ViewBag.TheLoais)
+                {
+                    <li>@g.Name</li>
+                }
+            </ul>
+        </div>
+        <div class="id-card">
+            <span class="id-hole"></span>
+            <div class="id-top"><span>UEH · Chủ tiệm</span><span>An Cinema</span></div>
+            <div class="blend-avatar avatar"><img src="~/images/avatar.png" alt="Tranh chân dung Thiên An đang uống trà sữa" /></div>
+            <h2 class="id-name">Nguyễn Quỳnh Thiên An</h2>
+            <p class="id-role">Phát triển ứng dụng TMĐT</p>
+            <dl class="id-info">
+                <div><dt>MSSV</dt><dd>88243020275</dd></div>
+                <div><dt>Lớp HP</dt><dd>26C3INF50902701</dd></div>
+            </dl>
+            <div class="id-barcode"></div>
+            <span class="float-sticker s1">♡</span>
+            <span class="float-sticker s2">now showing</span>
+            <span class="float-sticker s3">✿</span>
+        </div>
+    </section>
+</div>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Title)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Summary)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ReleaseDate)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Genre)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.GenreObj)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Price)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Rated)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.PicturePath)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Title)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Summary)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ReleaseDate)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Genre)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.GenreObj.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Price)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Rated)
-            </td>
-            <td>
-                <img src="@item.PicturePath" style="width: 200px;" />
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+<div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+        @for (var lan = 0; lan < 4; lan++)
+        {
+            <span>phim hay</span><span class="m-dot">✿</span>
+            <span>trà sữa</span><span class="m-dot">♡</span>
+            <span>bắp rang bơ</span><span class="m-dot">✿</span>
+            <span>giao tận nhà</span><span class="m-dot">♡</span>
+        }
+    </div>
+</div>
+
+<section class="section" id="danh-sach-phim">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Danh sách phim</span>
+            <h2>88243020275 - Nguyễn Quỳnh Thiên An</h2>
+        </div>
+
+        <div class="filters">
+            <a asp-action="Index" asp-fragment="danh-sach-phim" class="@(dangChon == null ? "active" : "")">Tất cả</a>
+            @foreach (var g in (List<Genre>)ViewBag.TheLoais)
+            {
+                <a asp-action="Index" asp-route-theLoai="@g.ID" asp-fragment="danh-sach-phim"
+                   class="@(dangChon == g.ID ? "active" : "")">@g.Name</a>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <p>Chưa có phim nào trong mục này.</p>
+        }
+
+        <div class="movie-grid">
+            @foreach (var item in Model)
+            {
+                <article class="group movie-card @(mau[i++ % mau.Length])">
+                    <img class="poster" src="@item.PicturePath" alt="Poster phim @item.Title" loading="lazy" />
+                    <div class="movie-body">
+                        <div class="group-meta">
+                            <span class="group-range">@item.GenreObj?.Name</span>
+                            <span class="group-count">★ @item.Rated / 5</span>
+                        </div>
+                        <h3>@item.Title</h3>
+                        <p class="summary">@item.Summary</p>
+                        <p>@Html.DisplayNameFor(model => model.ReleaseDate): @item.ReleaseDate.ToString("dd/MM/yyyy")</p>
+                        <p class="price">@item.Price.ToString("N0") ₫</p>
+                        <div class="movie-actions">
+                            <a class="btn btn-primary btn-sm" asp-action="AddToCart" asp-route-id="@item.ID">Mua</a>
+                            <a class="btn btn-ghost btn-sm" asp-action="Details" asp-route-id="@item.ID">Chi tiết</a>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>

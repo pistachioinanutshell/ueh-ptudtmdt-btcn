@@ -1,0 +1,29 @@
+@model IEnumerable<Movie>
+@{
+    ViewData["Title"] = "Quản lý phim";
+}
+<h1>Quản lý phim</h1>
+<p class="mb-3"><a class="btn btn-primary btn-sm" asp-action="Create">+ Thêm phim</a></p>
+<div class="table-card">
+    <table class="table">
+        <thead>
+            <tr><th>ID</th><th>Ảnh</th><th>Tiêu đề</th><th>Thể loại</th><th class="text-end">Giá</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ID</td>
+                    <td><img class="thumb" src="@item.PicturePath" alt="@item.Title" /></td>
+                    <td>@item.Title</td>
+                    <td>@item.GenreObj?.Name</td>
+                    <td class="text-end">@item.Price.ToString("N0") ₫</td>
+                    <td>
+                        <a class="btn btn-ghost btn-sm" asp-action="Edit" asp-route-id="@item.ID">Sửa</a>
+                        <a class="btn btn-danger-soft btn-sm" asp-action="Delete" asp-route-id="@item.ID">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
