@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net10.0": {
       "Humanizer.Core/2.14.1": {
@@ -2388,29 +2388,29 @@
     ]
   },
   "packageFolders": {
-    "/home/antigravity/.nuget/packages/": {}
+    "/home/vscode/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/QLChiTieu.csproj",
+      "projectUniqueName": "/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/QLChiTieu.csproj",
       "projectName": "QLChiTieu",
-      "projectPath": "/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/QLChiTieu.csproj",
-      "packagesPath": "/home/antigravity/.nuget/packages/",
-      "outputPath": "/home/antigravity/pistachioinanutshell/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/obj/",
+      "projectPath": "/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/QLChiTieu.csproj",
+      "packagesPath": "/home/vscode/.nuget/packages/",
+      "outputPath": "/workspaces/ueh-ptudtmdt-btcn/PTUDTMDT/QLChiTieu/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/home/antigravity/.nuget/NuGet/NuGet.Config"
+        "/home/vscode/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
       ],
       "sources": {
-        "/usr/lib/dotnet/library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net10.0": {
+          "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {}
         }
@@ -2425,10 +2425,11 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.100"
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
       "net10.0": {
+        "framework": "net10.0",
         "targetAlias": "net10.0",
         "dependencies": {
           "Microsoft.EntityFrameworkCore.Design": {
@@ -2461,7 +2462,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.115/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.404/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

@@ -7,10 +7,10 @@ appsettings.*.json
 secrets.json
 
 ## Thu muc build, publish va file nen
-[Bb]in/
-[Oo]bj/
+bin/
+obj/
 publish/
-*.zip
+publish.zip
 artifacts/
 out/
 
