@@ -1,51 +1,74 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - _88243020275_NguyenQuynhThienAn</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] · An Cinema</title>
+    <link rel="icon" type="image/png" href="~/images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@@500;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/_88243020275_NguyenQuynhThienAn.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/shop.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">_88243020275_NguyenQuynhThienAn</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                    <partial name="_LoginPartial" />
-                </div>
+<body id="top">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" asp-area="" asp-controller="Movies" asp-action="Index">
+                <span class="blend-avatar logo-avatar"><img src="~/images/avatar.png" alt="" /></span>
+                <span>An<span class="logo-dot">✿</span>Cinema</span>
+            </a>
+            <nav class="main-nav" aria-label="Điều hướng chính">
+                <ul>
+                    <li><a asp-area="" asp-controller="Movies" asp-action="Index">Phim</a></li>
+                    <li><a asp-area="" asp-controller="Movies" asp-action="Cart">Giỏ hàng</a></li>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li><a asp-area="" asp-controller="Movies" asp-action="Manage">Quản lý phim</a></li>
+                        <li><a asp-area="" asp-controller="Genres" asp-action="Index">Thể loại</a></li>
+                    }
+                </ul>
+            </nav>
+            <div class="login-box">
+                <partial name="_LoginPartial" />
             </div>
-        </nav>
+        </div>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - _88243020275_NguyenQuynhThienAn - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <main>
+        @if (ViewData["FullWidth"] is true)
+        {
+            @RenderBody()
+        }
+        else
+        {
+            <div class="container page">
+                @if (TempData["ThongBao"] != null)
+                {
+                    <p class="flash">@TempData["ThongBao"]</p>
+                }
+                @RenderBody()
+            </div>
+        }
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="blend-avatar footer-avatar"><img src="~/images/avatar.png" alt="" /></span>
+                <p>
+                    Làm bằng ASP.NET Core MVC, thêm chút trà sữa 🧋<br />
+                    &copy; @DateTime.Now.Year – 88243020275 – Nguyễn Quỳnh Thiên An
+                </p>
+            </div>
+            <a href="#top">Lên đầu trang ↑</a>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
