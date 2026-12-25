@@ -1,0 +1,31 @@
+@model Movie
+<div class="mb-3">
+    <label asp-for="Title" class="form-label"></label>
+    <input asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Summary" class="form-label"></label>
+    <textarea asp-for="Summary" class="form-control" rows="4"></textarea>
+    <span asp-validation-for="Summary" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="ReleaseDate" class="form-label"></label>
+    <input asp-for="ReleaseDate" class="form-control" />
+    <span asp-validation-for="ReleaseDate" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Genre" class="form-label"></label>
+    <select asp-for="Genre" class="form-select" asp-items="ViewBag.GenreID"></select>
+    <span asp-validation-for="Genre" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Price" class="form-label"></label>
+    <input asp-for="Price" class="form-control" />
+    <span asp-validation-for="Price" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Rated" class="form-label"></label>
+    <input asp-for="Rated" class="form-control" />
+    <span asp-validation-for="Rated" class="text-danger"></span>
+</div>

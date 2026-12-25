@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +11,7 @@ using _88243020275_NguyenQuynhThienAn.Models;
 
 namespace _88243020275_NguyenQuynhThienAn.Controllers
 {
+    [Authorize]
     public class GenresController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -50,8 +52,6 @@ namespace _88243020275_NguyenQuynhThienAn.Controllers
         }
 
         // POST: Genres/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("ID,Name")] Genre genre)
@@ -82,8 +82,6 @@ namespace _88243020275_NguyenQuynhThienAn.Controllers
         }
 
         // POST: Genres/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("ID,Name")] Genre genre)
@@ -139,6 +137,13 @@ namespace _88243020275_NguyenQuynhThienAn.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
+            // MỚI: thể loại đang có phim thì không xóa
+            if (await _context.Movies.AnyAsync(m => m.GenreID == id))
+            {
+                TempData["ThongBao"] = "Thể loại đang có phim nên không thể xóa.";
+                return RedirectToAction(nameof(Index));
+            }
+
             var genre = await _context.Genres.FindAsync(id);
             if (genre != null)
             {
